@@ -1,0 +1,19 @@
+# Entornos virtuales
+.venv/
+.venv_respaldo/
+.venv_respaldo copy/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Archivos privados
+.env
+.env.*
+
+# Bases de datos locales
+*.sqlite3
+*.db
+
+# Archivos temporales
+.DS_Store

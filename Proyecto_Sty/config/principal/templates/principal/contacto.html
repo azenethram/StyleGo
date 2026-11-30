@@ -1,0 +1,115 @@
+
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Contacto{% endblock %}
+
+{% block content %}
+
+<section class="encabezado-pagina">
+    <div class="contenedor">
+        <h1>Contacto</h1>
+        <p>¿Dudas sobre tallas, envíos o tu pedido? Escríbenos.</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="contenedor dos-columnas dos-columnas-contacto">
+
+        <form class="formulario" method="POST">
+            {% csrf_token %}
+
+            {% if mensaje_exito %}
+                <div class="mensaje-exito">
+                    {{ mensaje_exito }}
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="mensaje-error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input
+                    id="nombre"
+                    name="nombre"
+                    type="text"
+                    placeholder="Tu nombre completo"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo electrónico</label>
+                <input
+                    id="correo"
+                    name="correo"
+                    type="email"
+                    placeholder="tucorreo@ejemplo.com"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="asunto">Asunto</label>
+                <select id="asunto" name="asunto" required>
+                    <option value="">Selecciona un asunto</option>
+                    <option value="Duda sobre un producto">Duda sobre un producto</option>
+                    <option value="Estado de mi pedido">Estado de mi pedido</option>
+                    <option value="Cambios y devoluciones">Cambios y devoluciones</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="mensaje">Mensaje</label>
+                <textarea
+                    id="mensaje"
+                    name="mensaje"
+                    rows="5"
+                    placeholder="Cuéntanos en qué podemos ayudarte"
+                    required
+                ></textarea>
+            </div>
+
+            <button class="btn btn-primario" type="submit">
+                Enviar mensaje
+            </button>
+
+            <p class="nota">
+                Tu mensaje será registrado en nuestra base de datos.
+            </p>
+        </form>
+
+        <div class="info-contacto">
+
+            <div class="tarjeta-plana">
+                <h3>📍 Ubicación</h3>
+                <p>Pachuca de Soto, Hidalgo. Atención en línea.</p>
+            </div>
+
+            <div class="tarjeta-plana">
+                <h3>✉️ Correo</h3>
+                <p>hola@stylego.example</p>
+            </div>
+
+            <div class="tarjeta-plana">
+                <h3>📞 Teléfono</h3>
+                <p>
+                    771 000 0000<br>
+                    Lunes a viernes, 9:00 a 18:00
+                </p>
+            </div>
+
+            <div class="tarjeta-plana">
+                <h3>Redes sociales</h3>
+                <p>@stylego.mx (ejemplo)</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

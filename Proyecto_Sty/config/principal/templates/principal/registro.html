@@ -1,0 +1,100 @@
+```django
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Crear cuenta{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <div class="contenedor">
+        <div class="auth-caja auth-caja-ancha">
+            <h1>Crear cuenta</h1>
+            <p>Solo toma un minuto.</p>
+
+            <form class="formulario" method="POST">
+                {% csrf_token %}
+
+                {% if error %}
+                    <div class="mensaje-error">{{ error }}</div>
+                {% endif %}
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="nombre">Nombre</label>
+                        <input
+                            id="nombre"
+                            name="nombre"
+                            type="text"
+                            placeholder="Nombre(s)"
+                            value="{{ request.POST.nombre }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellidos">Apellidos</label>
+                        <input
+                            id="apellidos"
+                            name="apellidos"
+                            type="text"
+                            placeholder="Apellidos"
+                            value="{{ request.POST.apellidos }}"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input
+                        id="correo"
+                        name="correo"
+                        type="email"
+                        placeholder="tucorreo@ejemplo.com"
+                        value="{{ request.POST.correo }}"
+                        required
+                    >
+                </div>
+
+                <div class="fila-campos">
+                    <div class="campo">
+                        <label for="clave">Contraseña</label>
+                        <input
+                            id="clave"
+                            name="clave"
+                            type="password"
+                            placeholder="Crea una contraseña"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="clave2">Confirmar contraseña</label>
+                        <input
+                            id="clave2"
+                            name="clave2"
+                            type="password"
+                            placeholder="Repite la contraseña"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <label class="check">
+                    <input type="checkbox" name="terminos" required>
+                    Acepto los términos y el aviso de privacidad
+                </label>
+
+                <button class="btn btn-primario btn-completo" type="submit">
+                    Crear cuenta
+                </button>
+            </form>
+
+            <p class="auth-pie">
+                ¿Ya tienes cuenta?
+                <a href="{% url 'login' %}">Inicia sesión</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+```

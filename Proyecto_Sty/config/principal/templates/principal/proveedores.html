@@ -1,0 +1,137 @@
+
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Proveedores{% endblock %}
+
+{% block content %}
+
+<section class="encabezado-pagina">
+    <div class="contenedor">
+        <h1>Proveedores</h1>
+        <p>Administra las empresas que suministran productos a StyleGo.</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="contenedor">
+
+        <!-- ESTADÍSTICAS -->
+        <div class="proveedores-metricas">
+
+            <article class="proveedor-metrica">
+                <div class="proveedor-icono">🏢</div>
+                <span>Total de proveedores</span>
+                <h2>{{ total_proveedores }}</h2>
+                <p>Proveedores registrados</p>
+            </article>
+
+            <article class="proveedor-metrica">
+                <div class="proveedor-icono">✅</div>
+                <span>Proveedores activos</span>
+                <h2>{{ proveedores_activos }}</h2>
+                <p>Trabajando actualmente</p>
+            </article>
+
+            <article class="proveedor-metrica">
+                <div class="proveedor-icono">⏸️</div>
+                <span>Proveedores inactivos</span>
+                <h2>{{ proveedores_inactivos }}</h2>
+                <p>Sin actividad actual</p>
+            </article>
+
+        </div>
+
+        <!-- ENCABEZADO DE TABLA -->
+        <div class="proveedores-cabecera">
+            <div>
+                <h2>Directorio de proveedores</h2>
+                <p>Consulta los datos de contacto y los productos suministrados.</p>
+            </div>
+
+            <span class="proveedores-contador">
+                {{ total_proveedores }} registros
+            </span>
+        </div>
+
+        <!-- TABLA -->
+        <div class="proveedores-tabla-contenedor">
+
+            <table class="proveedores-tabla">
+
+                <thead>
+                    <tr>
+                        <th>Empresa</th>
+                        <th>Contacto</th>
+                        <th>Correo electrónico</th>
+                        <th>Teléfono</th>
+                        <th>Productos</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for p in proveedores %}
+
+                    <tr>
+                        <td>
+                            <strong>{{ p.empresa }}</strong>
+                            <small>Proveedor #{{ p.id }}</small>
+                        </td>
+
+                        <td>{{ p.contacto }}</td>
+
+                        <td>
+                            <a href="mailto:{{ p.correo }}">
+                                {{ p.correo }}
+                            </a>
+                        </td>
+
+                        <td>
+                            <a href="tel:{{ p.telefono }}">
+                                {{ p.telefono }}
+                            </a>
+                        </td>
+
+                        <td>{{ p.productos }}</td>
+
+                        <td>
+                            {% if p.estado == "Activo" %}
+                                <span class="proveedor-estado activo">
+                                    ● Activo
+                                </span>
+                            {% else %}
+                                <span class="proveedor-estado inactivo">
+                                    ● Inactivo
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            No hay proveedores registrados.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- REGRESAR -->
+        <div class="proveedores-regreso">
+            <a href="{% url 'panel' %}">
+                ← Volver al panel administrativo
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

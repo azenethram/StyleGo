@@ -1,0 +1,448 @@
+
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Moda para tu estilo{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================
+     HERO PRINCIPAL
+========================================== -->
+
+<section class="hero hero-stylego">
+    <div class="contenedor hero-interior">
+
+        <div class="hero-texto">
+
+            <span class="hero-etiqueta">
+                NUEVA COLECCIÓN · STYLEGO
+            </span>
+
+            <h1>
+                Tu outfit de temporada
+                <span>ya está en StyleGo</span>
+            </h1>
+
+            <p>
+                Descubre prendas que combinan con tu personalidad.
+                Playeras, sudaderas, pantalones y accesorios con
+                diseños actuales y precios pensados para ti.
+            </p>
+
+            <div class="botones">
+
+                <a class="btn btn-acento"
+                   href="{% url 'productos' %}">
+                    Comprar ahora →
+                </a>
+
+                <a class="btn btn-borde-claro"
+                   href="{% url 'categorias' %}">
+                    Explorar categorías
+                </a>
+
+            </div>
+
+            <ul class="hero-datos">
+
+                <li>
+                    <strong>71</strong>
+                    <span>Prendas disponibles</span>
+                </li>
+
+                <li>
+                    <strong>3-5 días</strong>
+                    <span>Entrega estimada</span>
+                </li>
+
+                <li>
+                    <strong>30 días</strong>
+                    <span>Para cambios</span>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <div class="hero-collage">
+
+            <div class="collage-bloque cb-1">
+                <img
+                    src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700&auto=format&fit=crop&q=85"
+                    alt="Sudadera de moda"
+                    class="collage-foto">
+                <small>Sudaderas</small>
+            </div>
+
+            <div class="collage-bloque cb-2">
+                <img
+                    src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&auto=format&fit=crop&q=85"
+                    alt="Playera casual"
+                    class="collage-foto">
+                <small>Playeras</small>
+            </div>
+
+            <div class="collage-bloque cb-3">
+                <img
+                    src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=700&auto=format&fit=crop&q=85"
+                    alt="Pantalones de moda"
+                    class="collage-foto">
+                <small>Pantalones</small>
+            </div>
+
+            <div class="collage-bloque cb-4">
+                <img
+                    src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=700&auto=format&fit=crop&q=85"
+                    alt="Accesorios de moda"
+                    class="collage-foto">
+                <small>Accesorios</small>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     CATEGORÍAS
+========================================== -->
+
+<section class="seccion">
+    <div class="contenedor">
+
+        <div class="seccion-cabecera">
+
+            <div>
+                <span class="subtitulo-stylego">
+                    ENCUENTRA TU ESTILO
+                </span>
+
+                <h2>Compra por categoría</h2>
+
+                <p>
+                    Encuentra tus prendas favoritas en StyleGo.
+                </p>
+            </div>
+
+            <a class="enlace-flecha"
+               href="{% url 'categorias' %}">
+                Ver todas las categorías
+            </a>
+
+        </div>
+
+        <div class="rejilla-categorias">
+
+            {% for c in categorias %}
+
+            <a class="tarjeta-categoria tarjeta-categoria-nueva"
+               href="{% url 'productos' %}?categoria={{ c.nombre|urlencode }}">
+
+                <div class="categoria-foto-contenedor">
+
+                    {% if 'sudadera' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700&auto=format&fit=crop&q=85"
+                            alt="Sudaderas"
+                            class="categoria-foto">
+
+                    {% elif 'playera' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&auto=format&fit=crop&q=85"
+                            alt="Playeras"
+                            class="categoria-foto">
+
+                    {% elif 'pantalon' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=700&auto=format&fit=crop&q=85"
+                            alt="Pantalones"
+                            class="categoria-foto">
+
+                    {% elif 'accesorio' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1521369909029-2afed882baee?w=700&auto=format&fit=crop&q=85"
+                            alt="Accesorios"
+                            class="categoria-foto">
+
+                    {% elif 'blusa' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=700&auto=format&fit=crop&q=85"
+                            alt="Blusas"
+                            class="categoria-foto">
+
+                    {% elif 'vestido' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700&auto=format&fit=crop&q=85"
+                            alt="Vestidos"
+                            class="categoria-foto">
+
+                    {% elif 'falda' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1582142306909-195724d33ffc?w=700&auto=format&fit=crop&q=85"
+                            alt="Faldas"
+                            class="categoria-foto">
+
+                    {% elif 'camisa' in c.nombre|lower %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700&auto=format&fit=crop&q=85"
+                            alt="Camisas"
+                            class="categoria-foto">
+
+                    {% else %}
+
+                        <img
+                            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&auto=format&fit=crop&q=85"
+                            alt="Moda StyleGo"
+                            class="categoria-foto">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="categoria-informacion">
+
+                    <h3>{{ c.nombre }}</h3>
+
+                    <p>{{ c.total }} productos</p>
+
+                    <span class="categoria-ver">
+                        Explorar colección →
+                    </span>
+
+                </div>
+
+            </a>
+
+            {% empty %}
+
+                <p>
+                    Próximamente encontrarás nuestras categorías.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     PRODUCTOS DESTACADOS
+========================================== -->
+
+<section class="seccion seccion-alterna">
+    <div class="contenedor">
+
+        <div class="seccion-cabecera">
+
+            <div>
+                <span class="subtitulo-stylego">
+                    SELECCIÓN STYLEGO
+                </span>
+
+                <h2>Lo que más se está usando</h2>
+
+                <p>
+                    Descubre prendas que no pueden faltar en tu outfit.
+                </p>
+            </div>
+
+            <a class="enlace-flecha"
+               href="{% url 'productos' %}">
+                Ver todo el catálogo
+            </a>
+
+        </div>
+
+        <div class="rejilla-productos">
+
+            {% for p in destacados %}
+
+                {% include "principal/_tarjeta_producto.html" %}
+
+            {% empty %}
+
+                <p>
+                    Próximamente tendremos productos destacados.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     SOBRE STYLEGO
+========================================== -->
+
+<section class="seccion">
+    <div class="contenedor dos-columnas">
+
+        <div class="sobre-stylego">
+
+            <span class="subtitulo-stylego">
+                MÁS QUE MODA, TU IDENTIDAD
+            </span>
+
+            <h2>Moda que se adapta a tu día</h2>
+
+            <p>
+                StyleGo es una tienda de ropa en línea para jóvenes.
+                Seleccionamos prendas de temporada con diseños modernos,
+                telas cómodas y tallas para todos.
+            </p>
+
+            <p>
+                Compra desde tu celular o computadora, revisa tu pedido
+                y sigue su estado hasta que llegue a tu puerta.
+            </p>
+
+            <a class="btn btn-primario"
+               href="{% url 'nosotros' %}">
+                Conocer StyleGo →
+            </a>
+
+        </div>
+
+        <div class="beneficios-stylego">
+
+            <ul class="lista-beneficios">
+
+                <li>
+                    <span class="beneficio-icono">🚚</span>
+
+                    <div>
+                        <strong>Envíos a todo el país</strong>
+                        <p>Entrega estimada de 3 a 5 días hábiles.</p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="beneficio-icono">🔁</span>
+
+                    <div>
+                        <strong>Cambios sin complicaciones</strong>
+                        <p>Tienes 30 días para cambiar talla o modelo.</p>
+                    </div>
+                </li>
+
+                <li>
+                    <span class="beneficio-icono">🔒</span>
+
+                    <div>
+                        <strong>Compra segura</strong>
+                        <p>Tus datos y tus pagos protegidos.</p>
+                    </div>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     LLAMADO A LA ACCIÓN
+========================================== -->
+
+<section class="banda banda-stylego">
+    <div class="contenedor banda-interior">
+
+        <div>
+
+            <span class="banda-etiqueta">
+                ÚNETE A STYLEGO
+            </span>
+
+            <h2>Crea tu cuenta y arma tu primer pedido</h2>
+
+            <p>
+                Guarda tus prendas favoritas y revisa el estado
+                de tus compras.
+            </p>
+
+        </div>
+
+        <a class="btn btn-acento"
+           href="{% url 'registro' %}">
+            Crear mi cuenta →
+        </a>
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     CONTACTO
+========================================== -->
+
+<section class="seccion">
+    <div class="contenedor">
+
+        <div class="seccion-cabecera">
+
+            <div>
+                <span class="subtitulo-stylego">
+                    ESTAMOS PARA AYUDARTE
+                </span>
+
+                <h2>¿Tienes alguna duda?</h2>
+            </div>
+
+        </div>
+
+        <div class="contacto-rapido">
+
+            <div class="contacto-item">
+                <span>📍</span>
+
+                <div>
+                    <strong>Pachuca, Hidalgo</strong>
+                    <p>Atención en línea</p>
+                </div>
+            </div>
+
+            <div class="contacto-item">
+                <span>✉️</span>
+
+                <div>
+                    <strong>hola@stylego.example</strong>
+                    <p>Respondemos en menos de 24 horas</p>
+                </div>
+            </div>
+
+            <div class="contacto-item">
+                <span>📞</span>
+
+                <div>
+                    <strong>771 000 0000</strong>
+                    <p>Lunes a viernes, 9:00 a 18:00</p>
+                </div>
+            </div>
+
+            <a class="btn btn-borde"
+               href="{% url 'contacto' %}">
+                Escribirnos →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

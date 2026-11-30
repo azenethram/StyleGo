@@ -1,0 +1,175 @@
+
+{% extends "principal/base.html" %}
+{% load static %}
+
+{% block title %}StyleGo | Nosotros{% endblock %}
+
+{% block content %}
+
+<!-- ENCABEZADO -->
+<section class="encabezado-pagina">
+    <div class="contenedor">
+        <h1>Nosotros</h1>
+        <p>Una tienda en línea hecha por jóvenes, para jóvenes.</p>
+    </div>
+</section>
+
+<!-- HISTORIA DE STYLEGO -->
+<section class="seccion">
+    <div class="contenedor dos-columnas">
+
+        <div>
+            <h2>¿Qué es StyleGo?</h2>
+
+            <p>
+                StyleGo nació como una iniciativa del equipo Estilo
+                dentro de la materia de Negocios Electrónicos I.
+                Nuestro proyecto busca ofrecer una experiencia de
+                compra de ropa en línea sencilla, moderna y accesible.
+            </p>
+
+            <p>
+                Somos una tienda enfocada en prendas actuales,
+                tendencias de temporada y estilos juveniles.
+                Queremos que cada persona encuentre prendas que
+                reflejen su personalidad y forma de vestir.
+            </p>
+
+            <p>
+                Nuestro objetivo es facilitar las compras mediante
+                una plataforma digital donde puedas explorar
+                productos, elegir tus prendas favoritas y realizar
+                tus pedidos desde la comodidad de tu hogar.
+            </p>
+        </div>
+
+        <!-- IMAGEN DE STYLEGO -->
+        <div class="imagen-nosotros">
+            <img
+                src="{% static 'principal/img/stylego-nosotros.png' %}"
+                alt="Colección de moda juvenil StyleGo"
+            >
+        </div>
+
+    </div>
+</section>
+
+<!-- MISIÓN, VISIÓN Y VALORES -->
+<section class="seccion seccion-alterna">
+    <div class="contenedor">
+
+        <div class="seccion-cabecera">
+            <h2>Lo que nos representa</h2>
+            <p>Los principios que dan identidad a StyleGo.</p>
+        </div>
+
+        <div class="rejilla-tres">
+
+            <article class="tarjeta-plana">
+                <h3>🎯 Misión</h3>
+                <p>
+                    Ofrecer ropa moderna, cómoda y accesible,
+                    brindando una experiencia de compra en línea
+                    sencilla, segura y agradable para nuestros clientes.
+                </p>
+            </article>
+
+            <article class="tarjeta-plana">
+                <h3>🔭 Visión</h3>
+                <p>
+                    Convertirnos en una tienda en línea reconocida
+                    por su estilo, variedad de prendas y atención
+                    cercana, creciendo junto con las tendencias
+                    de la moda juvenil.
+                </p>
+            </article>
+
+            <article class="tarjeta-plana">
+                <h3>💜 Valores</h3>
+                <p>
+                    Creatividad, responsabilidad, confianza,
+                    transparencia, compromiso y respeto por
+                    los gustos y necesidades de cada cliente.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="seccion">
+    <div class="contenedor">
+
+        <div class="seccion-cabecera">
+            <h2>¿Por qué elegir StyleGo?</h2>
+            <p>Queremos que tu experiencia de compra sea especial.</p>
+        </div>
+
+        <div class="rejilla-tres">
+
+            <article class="tarjeta-plana">
+                <h3>👕 Estilo actual</h3>
+                <p>
+                    Prendas modernas y opciones para diferentes
+                    gustos y estilos.
+                </p>
+            </article>
+
+            <article class="tarjeta-plana">
+                <h3>🛒 Compra sencilla</h3>
+                <p>
+                    Explora nuestro catálogo, agrega productos
+                    al carrito y realiza tus pedidos fácilmente.
+                </p>
+            </article>
+
+            <article class="tarjeta-plana">
+                <h3>🤝 Atención cercana</h3>
+                <p>
+                    Nos interesa conocer tus dudas y ofrecerte
+                    una atención amable durante tu experiencia.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="seccion seccion-alterna">
+    <div class="contenedor">
+
+        <div class="seccion-cabecera">
+            <h2>Equipo Estilo</h2>
+            <p>
+                Detrás de StyleGo hay un equipo que trabaja
+                con creatividad, dedicación e innovación.
+            </p>
+        </div>
+
+        <div class="rejilla-tres">
+
+            <article class="tarjeta-plana equipo">
+                <div class="avatar">D</div>
+                <h3>Diana Azeneth Ramírez Martínez</h3>
+                <p>Integrante del equipo</p>
+            </article>
+
+            <article class="tarjeta-plana equipo">
+                <div class="avatar">M</div>
+                <h3>Miguel Ángel Jiménez Flores</h3>
+                <p>Integrante del equipo</p>
+            </article>
+
+            <article class="tarjeta-plana equipo">
+                <div class="avatar">+</div>
+                <h3>Tu nombre aquí</h3>
+                <p>Agrega a los integrantes de tu equipo</p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

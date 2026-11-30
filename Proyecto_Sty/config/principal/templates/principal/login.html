@@ -1,0 +1,72 @@
+```django
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Iniciar sesión{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <div class="contenedor">
+        <div class="auth-caja">
+            <h1>Iniciar sesión</h1>
+            <p>Entra para ver tus pedidos y guardar tus favoritos.</p>
+
+            <form class="formulario" method="POST">
+                {% csrf_token %}
+
+                {% if error %}
+                    <div class="mensaje-error">{{ error }}</div>
+                {% endif %}
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="mensaje-exito">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="campo">
+                    <label for="correo">Correo electrónico o usuario</label>
+                    <input
+                        id="correo"
+                        name="correo"
+                        type="text"
+                        placeholder="Correo electrónico o usuario"
+                        value="{{ request.POST.correo }}"
+                        required
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="clave">Contraseña</label>
+                    <input
+                        id="clave"
+                        name="clave"
+                        type="password"
+                        placeholder="Tu contraseña"
+                        required
+                    >
+                </div>
+
+                <label class="check">
+                    <input type="checkbox" name="recordar">
+                    Mantener sesión iniciada
+                </label>
+
+                <button class="btn btn-primario btn-completo" type="submit">
+                    Entrar
+                </button>
+            </form>
+
+            <p class="auth-pie">
+                ¿No tienes cuenta?
+                <a href="{% url 'registro' %}">Regístrate</a>
+            </p>
+
+            <p class="auth-pie">
+                ¿Eres administrador?
+                <a href="{% url 'panel' %}">Ir al panel</a>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+```

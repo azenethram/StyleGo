@@ -1,0 +1,178 @@
+
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Panel administrativo{% endblock %}
+
+{% block content %}
+
+<section class="seccion">
+
+    <div class="contenedor panel-rejilla">
+
+        <!-- MENÚ LATERAL -->
+        {% include "principal/_sidebar_admin.html" %}
+
+        <!-- CONTENIDO DEL PANEL -->
+        <div class="panel-contenido">
+
+            <div class="admin-bienvenida">
+                <div>
+                    <h1>Resumen de la tienda</h1>
+                    <p>Bienvenido al panel administrativo de StyleGo.</p>
+                </div>
+
+                <a href="{% url 'proveedores' %}"
+                   class="btn btn-primario btn-chico">
+                    🏢 Ver proveedores
+                </a>
+            </div>
+
+            <!-- MÉTRICAS -->
+            <div class="metricas">
+
+                {% for m in metricas %}
+
+                <article class="metrica">
+                    <p>{{ m.titulo }}</p>
+                    <strong>{{ m.valor }}</strong>
+                    <small>{{ m.nota }}</small>
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- ACCESO A PROVEEDORES -->
+            <div class="admin-acceso-proveedores">
+
+                <div>
+                    <span>🏢</span>
+
+                    <div>
+                        <h2>Gestión de proveedores</h2>
+                        <p>
+                            Consulta las empresas que suministran
+                            productos a nuestra tienda.
+                        </p>
+                    </div>
+                </div>
+
+                <a href="{% url 'proveedores' %}"
+                   class="btn btn-borde btn-chico">
+                    Consultar proveedores →
+                </a>
+
+            </div>
+
+            <!-- PEDIDOS Y PRODUCTOS -->
+            <div class="panel-dos">
+
+                <!-- PEDIDOS RECIENTES -->
+                <div class="tarjeta-plana">
+
+                    <h2>Pedidos recientes</h2>
+
+                    <div class="tabla-scroll">
+
+                        <table class="tabla">
+
+                            <thead>
+                                <tr>
+                                    <th>Folio</th>
+                                    <th>Cliente</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for p in pedidos %}
+
+                                <tr>
+                                    <td>
+                                        <strong>{{ p.folio }}</strong>
+                                    </td>
+
+                                    <td>{{ p.cliente }}</td>
+
+                                    <td>${{ p.total|floatformat:2 }}</td>
+
+                                    <td>
+                                        <span class="estado estado-{{ p.estado|lower }}">
+                                            {{ p.estado }}
+                                        </span>
+                                    </td>
+                                </tr>
+
+                                {% empty %}
+
+                                <tr>
+                                    <td colspan="4" style="text-align:center; padding:25px;">
+                                        Todavía no hay pedidos registrados.
+                                    </td>
+                                </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <a class="enlace-flecha"
+                       href="{% url 'pedidos' %}">
+                        Ver todos los pedidos →
+                    </a>
+
+                </div>
+
+                <!-- PRODUCTOS DESTACADOS -->
+                <div class="tarjeta-plana">
+
+                    <h2>Productos con más movimiento</h2>
+
+                    <ul class="lista-simple">
+
+                        {% for p in productos_top %}
+
+                        <li>
+
+                            <div class="imagen imagen-mini tono-{{ p.tono }}">
+                                <span>{{ p.icono }}</span>
+                            </div>
+
+                            <div>
+                                <strong>{{ p.nombre }}</strong>
+                                <p>
+                                    ${{ p.precio }} · {{ p.categoria }}
+                                </p>
+                            </div>
+
+                        </li>
+
+                        {% empty %}
+
+                        <li>No hay productos disponibles.</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                    <a class="enlace-flecha"
+                       href="{% url 'gestionar_productos' %}">
+                        Gestionar productos →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,290 @@
+
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Catálogo de moda{% endblock %}
+
+{% block content %}
+
+<!-- ==========================================
+     ENCABEZADO DEL CATÁLOGO
+========================================== -->
+
+<section class="catalogo-hero">
+    <div class="contenedor">
+
+        {% if request.GET.departamento == "mujer" %}
+
+            <span class="catalogo-etiqueta">COLECCIÓN STYLEGO</span>
+            <h1>Moda para <span>ella</span></h1>
+            <p>Descubre prendas que expresan tu personalidad y complementan tu estilo.</p>
+
+        {% elif request.GET.departamento == "hombre" %}
+
+            <span class="catalogo-etiqueta">COLECCIÓN STYLEGO</span>
+            <h1>Moda para <span>él</span></h1>
+            <p>Encuentra prendas modernas, cómodas y perfectas para cada ocasión.</p>
+
+        {% elif request.GET.departamento == "ofertas" %}
+
+            <span class="catalogo-etiqueta">PROMOCIONES ESPECIALES</span>
+            <h1>Ofertas <span>StyleGo</span></h1>
+            <p>Descubre prendas seleccionadas y aprovecha nuestras promociones.</p>
+
+        {% else %}
+
+            <span class="catalogo-etiqueta">DESCUBRE STYLEGO</span>
+            <h1>Explora nuestro <span>catálogo</span></h1>
+            <p>Encuentra tus prendas favoritas y crea combinaciones para cada ocasión.</p>
+
+        {% endif %}
+
+    </div>
+</section>
+
+
+<!-- ==========================================
+     CATÁLOGO Y FILTROS
+========================================== -->
+
+<section class="seccion catalogo-seccion">
+
+    <div class="contenedor">
+
+        <!-- ENCABEZADO DE RESULTADOS -->
+        <div class="catalogo-cabecera">
+
+            <div>
+                <h2>
+                    {% if request.GET.departamento == "mujer" %}
+                        Colección Mujer
+                    {% elif request.GET.departamento == "hombre" %}
+                        Colección Hombre
+                    {% elif request.GET.departamento == "ofertas" %}
+                        Productos en oferta
+                    {% else %}
+                        Todos los productos
+                    {% endif %}
+                </h2>
+
+                <p>Encuentra el outfit ideal para ti.</p>
+            </div>
+
+            <span class="catalogo-contador">
+                {{ productos|length }} productos
+            </span>
+
+        </div>
+
+
+        <!-- ==================================
+             FILTROS
+        =================================== -->
+
+        <form method="GET" action="{% url 'productos' %}" class="filtros-stylego">
+
+            <!-- CONSERVAR DEPARTAMENTO -->
+            {% if request.GET.departamento %}
+                <input type="hidden" name="departamento"
+                       value="{{ request.GET.departamento }}">
+            {% endif %}
+
+            <div class="filtros-titulo">
+                <h3>Filtrar productos</h3>
+                <a href="{% url 'productos' %}" class="limpiar-filtros">
+                    Limpiar filtros
+                </a>
+            </div>
+
+            <div class="filtros-grid">
+
+                <!-- BUSCADOR -->
+                <div class="filtro-campo">
+                    <label for="buscar">Buscar prenda</label>
+                    <input
+                        type="search"
+                        id="buscar"
+                        name="q"
+                        placeholder="Nombre del producto..."
+                        value="{{ request.GET.q|default:'' }}"
+                    >
+                </div>
+
+
+                <!-- CATEGORÍA -->
+                <div class="filtro-campo">
+                    <label for="categoria">Categoría</label>
+
+                    <select id="categoria" name="categoria">
+                        <option value="">Todas las categorías</option>
+
+                        {% for c in categorias %}
+                            <option value="{{ c.nombre }}"
+                                {% if request.GET.categoria == c.nombre %}
+                                    selected
+                                {% endif %}>
+                                {{ c.nombre }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <!-- TALLA -->
+                <div class="filtro-campo">
+                    <label for="talla">Talla</label>
+
+                    <select id="talla" name="talla">
+                        <option value="">Todas las tallas</option>
+                        <option value="XS" {% if request.GET.talla == "XS" %}selected{% endif %}>XS</option>
+                        <option value="CH" {% if request.GET.talla == "CH" %}selected{% endif %}>CH / S</option>
+                        <option value="M" {% if request.GET.talla == "M" %}selected{% endif %}>M</option>
+                        <option value="G" {% if request.GET.talla == "G" %}selected{% endif %}>G / L</option>
+                        <option value="XG" {% if request.GET.talla == "XG" %}selected{% endif %}>XG / XL</option>
+                    </select>
+                </div>
+
+
+                <!-- COLOR -->
+                <div class="filtro-campo">
+                    <label for="color">Color</label>
+
+                    <select id="color" name="color">
+                        <option value="">Todos los colores</option>
+                        <option value="Negro" {% if request.GET.color == "Negro" %}selected{% endif %}>Negro</option>
+                        <option value="Blanco" {% if request.GET.color == "Blanco" %}selected{% endif %}>Blanco</option>
+                        <option value="Morado" {% if request.GET.color == "Morado" %}selected{% endif %}>Morado</option>
+                        <option value="Rosa" {% if request.GET.color == "Rosa" %}selected{% endif %}>Rosa</option>
+                        <option value="Azul" {% if request.GET.color == "Azul" %}selected{% endif %}>Azul</option>
+                        <option value="Gris" {% if request.GET.color == "Gris" %}selected{% endif %}>Gris</option>
+                    </select>
+                </div>
+
+
+                <!-- PRECIO MÍNIMO -->
+                <div class="filtro-campo">
+                    <label for="precio_min">Precio mínimo</label>
+
+                    <input
+                        type="number"
+                        id="precio_min"
+                        name="precio_min"
+                        min="0"
+                        placeholder="$0"
+                        value="{{ request.GET.precio_min|default:'' }}"
+                    >
+                </div>
+
+
+                <!-- PRECIO MÁXIMO -->
+                <div class="filtro-campo">
+                    <label for="precio_max">Precio máximo</label>
+
+                    <input
+                        type="number"
+                        id="precio_max"
+                        name="precio_max"
+                        min="0"
+                        placeholder="$2000"
+                        value="{{ request.GET.precio_max|default:'' }}"
+                    >
+                </div>
+
+
+                <!-- DISPONIBILIDAD -->
+                <div class="filtro-campo">
+                    <label for="disponibilidad">Disponibilidad</label>
+
+                    <select id="disponibilidad" name="disponibilidad">
+                        <option value="">Todos</option>
+                        <option value="disponible"
+                            {% if request.GET.disponibilidad == "disponible" %}selected{% endif %}>
+                            Disponible
+                        </option>
+                        <option value="agotado"
+                            {% if request.GET.disponibilidad == "agotado" %}selected{% endif %}>
+                            Agotado
+                        </option>
+                    </select>
+                </div>
+
+
+                <!-- ORDENAMIENTO -->
+                <div class="filtro-campo">
+                    <label for="orden">Ordenar por</label>
+
+                    <select id="orden" name="orden">
+                        <option value="">Más recientes</option>
+                        <option value="precio_asc"
+                            {% if request.GET.orden == "precio_asc" %}selected{% endif %}>
+                            Precio: menor a mayor
+                        </option>
+                        <option value="precio_desc"
+                            {% if request.GET.orden == "precio_desc" %}selected{% endif %}>
+                            Precio: mayor a menor
+                        </option>
+                        <option value="nombre"
+                            {% if request.GET.orden == "nombre" %}selected{% endif %}>
+                            Nombre A-Z
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="filtros-acciones">
+                <button type="submit" class="btn btn-primario">
+                    Aplicar filtros
+                </button>
+            </div>
+
+        </form>
+
+
+        <!-- ==================================
+             PRODUCTOS
+        =================================== -->
+
+        <div class="catalogo-resultados">
+
+            <div class="catalogo-resultados-titulo">
+                <h2>Prendas para tu estilo</h2>
+            </div>
+
+            {% if productos %}
+
+                <div class="rejilla-productos">
+
+                    {% for p in productos %}
+                        {% include "principal/_tarjeta_producto.html" %}
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="catalogo-vacio">
+
+                    <span>🛍️</span>
+
+                    <h3>No encontramos productos</h3>
+
+                    <p>
+                        Intenta cambiar los filtros o explorar otras categorías.
+                    </p>
+
+                    <a href="{% url 'productos' %}" class="btn btn-primario">
+                        Ver todos los productos
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

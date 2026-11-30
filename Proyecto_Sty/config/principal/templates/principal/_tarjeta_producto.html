@@ -1,0 +1,100 @@
+
+<article class="tarjeta-producto">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <a class="imagen tono-{{ p.tono }}"
+       href="{% url 'detalle' p.id %}"
+       aria-label="Ver {{ p.nombre }}">
+
+        {% if p.imagen %}
+            <img src="{{ p.imagen }}" alt="{{ p.nombre }}" loading="lazy">
+        {% else %}
+            <span>{{ p.icono }}</span>
+        {% endif %}
+
+        {% if p.etiqueta %}
+            <em class="etiqueta">{{ p.etiqueta }}</em>
+        {% endif %}
+
+        {% if p.descuento %}
+            <span class="etiqueta descuento">
+                -{{ p.descuento }}%
+            </span>
+        {% endif %}
+
+    </a>
+
+    <!-- INFORMACIÓN -->
+    <div class="tarjeta-cuerpo">
+
+        <p class="categoria-texto">
+            {{ p.categoria }} · {{ p.departamento|title }}
+        </p>
+
+        <h3>{{ p.nombre }}</h3>
+
+        <p class="descripcion">
+            {{ p.descripcion }}
+        </p>
+
+        <!-- COLOR -->
+        <p class="producto-color">
+            Color: {{ p.color }}
+        </p>
+
+        <!-- TALLAS -->
+        <div class="producto-tallas">
+            {% for talla in p.tallas %}
+                <span>{{ talla }}</span>
+            {% endfor %}
+        </div>
+
+        <!-- PRECIO -->
+        <p class="precio">
+
+            {% if p.descuento %}
+                ${{ p.precio }}
+                <small>MXN</small>
+                <del>${{ p.precio_original }}</del>
+            {% else %}
+                ${{ p.precio }}
+                <small>MXN</small>
+            {% endif %}
+
+        </p>
+
+        <!-- DISPONIBILIDAD -->
+        {% if p.disponible %}
+            <p class="estado-producto disponible">
+                Disponible
+            </p>
+        {% else %}
+            <p class="estado-producto agotado">
+                Agotado
+            </p>
+        {% endif %}
+
+        <!-- BOTONES -->
+        <div class="tarjeta-botones">
+
+            <a class="btn btn-borde btn-chico"
+               href="{% url 'detalle' p.id %}">
+                Ver detalle
+            </a>
+
+            {% if p.disponible %}
+                <a class="btn btn-primario btn-chico"
+                   href="{% url 'carrito' %}">
+                    Agregar al carrito
+                </a>
+            {% else %}
+                <button class="btn btn-borde btn-chico" disabled>
+                    Agotado
+                </button>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</article>

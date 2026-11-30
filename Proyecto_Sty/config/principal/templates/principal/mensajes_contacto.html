@@ -1,0 +1,65 @@
+
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Mensajes de contacto{% endblock %}
+
+{% block content %}
+
+<section class="seccion">
+    <div class="contenedor panel-rejilla">
+
+        {% include "principal/_sidebar_admin.html" %}
+
+        <div class="panel-contenido">
+
+            <div class="panel-titulo">
+                <div>
+                    <h1>Mensajes de contacto</h1>
+                    <p>Consulta los mensajes enviados por tus clientes.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-plana">
+                <h3>Total de mensajes recibidos</h3>
+                <h2>{{ total_mensajes }}</h2>
+            </div>
+
+            <div class="tarjeta-plana">
+                <div class="tabla-scroll">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Asunto</th>
+                                <th>Mensaje</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for m in mensajes %}
+                            <tr>
+                                <td>{{ m.nombre }}</td>
+                                <td>{{ m.correo }}</td>
+                                <td>{{ m.asunto }}</td>
+                                <td>{{ m.mensaje }}</td>
+                                <td>{{ m.fecha|date:"d/m/Y H:i" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    Todavía no hay mensajes recibidos.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

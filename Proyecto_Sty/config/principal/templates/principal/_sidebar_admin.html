@@ -1,0 +1,40 @@
+
+<aside class="sidebar">
+
+    <p class="sidebar-titulo">Administración</p>
+
+    <a href="{% url 'panel' %}"
+       {% if request.resolver_match.url_name == 'panel' %}class="activo"{% endif %}>
+        📊 Resumen
+    </a>
+
+    <a href="{% url 'gestionar_productos' %}"
+       {% if request.resolver_match.url_name == 'gestionar_productos' %}class="activo"{% endif %}>
+        👕 Productos
+    </a>
+
+    <a href="{% url 'pedidos' %}"
+       {% if request.resolver_match.url_name == 'pedidos' %}class="activo"{% endif %}>
+        📦 Pedidos
+    </a>
+
+    <a href="{% url 'clientes' %}"
+       {% if request.resolver_match.url_name == 'clientes' %}class="activo"{% endif %}>
+        👥 Clientes
+    </a>
+
+    <a href="{% url 'mensajes_contacto' %}"
+       {% if request.resolver_match.url_name == 'mensajes_contacto' %}class="activo"{% endif %}>
+        ✉️ Mensajes de contacto
+    </a>
+
+    <a href="{% url 'proveedores' %}"
+       {% if request.resolver_match.url_name == 'proveedores' %}class="activo"{% endif %}>
+        🏢 Proveedores
+    </a>
+
+    <a class="sidebar-salir" href="{% url 'home' %}">
+        ← Volver a la tienda
+    </a>
+
+</aside>

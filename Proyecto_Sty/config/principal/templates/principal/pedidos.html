@@ -1,0 +1,87 @@
+
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Gestión de pedidos{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <div class="contenedor panel-rejilla">
+
+        {% include "principal/_sidebar_admin.html" %}
+
+        <div class="panel-contenido">
+
+            <div class="panel-titulo">
+                <div>
+                    <h1>Gestión de pedidos</h1>
+                    <p>Consulta y actualiza los pedidos de tu tienda.</p>
+                </div>
+            </div>
+
+            <div class="tarjeta-plana">
+                <div class="tabla-scroll">
+
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Actualizar estado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for p in pedidos %}
+                            <tr>
+                                <td>{{ p.folio }}</td>
+                                <td>{{ p.cliente }}</td>
+                                <td>{{ p.fecha }}</td>
+                                <td>${{ p.total }}</td>
+
+                                <td>
+                                    <span class="estado">
+                                        {{ p.estado }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <form method="POST"
+                                          action="{% url 'actualizar_estado_pedido' p.id %}">
+                                        {% csrf_token %}
+
+                                        <select name="estado" required>
+                                            {% for codigo, nombre in estados %}
+                                                <option value="{{ codigo }}"
+                                                    {% if codigo == p.estado_codigo %}selected{% endif %}>
+                                                    {{ nombre }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+
+                                        <button type="submit">
+                                            Guardar
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+
+                            {% empty %}
+                            <tr>
+                                <td colspan="6">
+                                    No hay pedidos registrados todavía.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

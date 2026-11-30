@@ -1,0 +1,197 @@
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Carrito{% endblock %}
+
+{% block content %}
+
+<section class="encabezado-pagina">
+    <div class="contenedor">
+        <h1>Tu carrito</h1>
+        <p>Revisa tus prendas antes de finalizar tu compra.</p>
+    </div>
+</section>
+
+<section class="seccion">
+    <div class="contenedor">
+
+        <ol class="pasos">
+            <li class="paso-activo">Carrito</li>
+            <li>Datos de envío</li>
+            <li>Pago</li>
+            <li>Confirmación</li>
+        </ol>
+
+        {% if items %}
+
+        <div class="carrito-rejilla">
+
+            <!-- PRODUCTOS -->
+            <div class="carrito-lista">
+
+                {% for i in items %}
+
+                <article class="carrito-item">
+
+                    <div class="imagen imagen-mini tono-{{ i.tono }}">
+                        {% if i.imagen %}
+                            <img src="{{ i.imagen }}" alt="{{ i.nombre }}">
+                        {% else %}
+                            <span>{{ i.icono }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="carrito-datos">
+                        <h3>{{ i.nombre }}</h3>
+                        <p>Talla: {{ i.talla }}</p>
+                        <p>Precio: ${{ i.precio }} MXN</p>
+                    </div>
+
+                    <!-- CANTIDAD -->
+                    <div class="carrito-cantidad">
+
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="indice" value="{{ forloop.counter0 }}">
+                            <button type="submit" name="accion" value="restar">−</button>
+                        </form>
+
+                        <strong>{{ i.cantidad }}</strong>
+
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="indice" value="{{ forloop.counter0 }}">
+                            <button type="submit" name="accion" value="sumar">+</button>
+                        </form>
+
+                    </div>
+
+                    <p class="carrito-subtotal">
+                        ${{ i.subtotal }}
+                    </p>
+
+                    <!-- ELIMINAR -->
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="indice" value="{{ forloop.counter0 }}">
+                        <button
+                            class="carrito-quitar"
+                            type="submit"
+                            name="accion"
+                            value="eliminar"
+                            title="Eliminar producto">
+                            ✕
+                        </button>
+                    </form>
+
+                </article>
+
+                {% endfor %}
+
+                <a class="enlace-flecha" href="{% url 'productos' %}">
+                    ← Seguir comprando
+                </a>
+
+            </div>
+
+            <!-- RESUMEN -->
+            <aside class="resumen">
+
+                <h2>Resumen del pedido</h2>
+
+                <dl>
+
+                    <div>
+                        <dt>Productos ({{ cantidad_total }})</dt>
+                        <dd>${{ subtotal }}</dd>
+                    </div>
+
+                    {% if descuento > 0 %}
+                    <div>
+                        <dt>Descuento</dt>
+                        <dd class="carrito-descuento">-${{ descuento }}</dd>
+                    </div>
+                    {% endif %}
+
+                    <div>
+                        <dt>Envío</dt>
+                        <dd>${{ envio }}</dd>
+                    </div>
+
+                    <div class="resumen-total">
+                        <dt>Total</dt>
+                        <dd>${{ total }} MXN</dd>
+                    </div>
+
+                </dl>
+
+                <!-- CUPÓN -->
+                <form method="POST" class="campo carrito-cupon">
+                    {% csrf_token %}
+
+                    <label for="cupon">Cupón de descuento</label>
+
+                    <input
+                        id="cupon"
+                        name="cupon"
+                        type="text"
+                        placeholder="Escribe tu código"
+                        value="{{ cupon }}"
+                    >
+
+                    <button
+                        class="btn btn-borde btn-completo"
+                        type="submit"
+                        name="accion"
+                        value="cupon">
+                        Aplicar cupón
+                    </button>
+
+                    {% if mensaje_cupon %}
+                    <p class="mensaje-cupon">{{ mensaje_cupon }}</p>
+                    {% endif %}
+
+                </form>
+
+                {% if cupon == "STYLEGO10" %}
+                    <p class="cupon-activo">Cupón STYLEGO10 aplicado: 10% de descuento.</p>
+                {% endif %}
+
+                <a class="btn btn-primario btn-completo"
+                   href="{% url 'confirmacion' %}">
+                    Finalizar pedido →
+                </a>
+
+                <p class="nota">
+                    Envío y descuentos calculados automáticamente.
+                </p>
+
+            </aside>
+
+        </div>
+
+        {% else %}
+
+        <!-- CARRITO VACÍO -->
+        <div class="carrito-vacio">
+
+            <span>🛍️</span>
+
+            <h2>Tu carrito está vacío</h2>
+
+            <p>
+                Todavía no has agregado prendas.
+                Explora nuestras colecciones y encuentra tu estilo.
+            </p>
+
+            <a href="{% url 'productos' %}" class="btn btn-primario">
+                Explorar productos
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

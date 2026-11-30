@@ -1,0 +1,87 @@
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Categorías{% endblock %}
+
+{% block content %}
+
+<section class="categorias-hero">
+    <div class="contenedor">
+        <span class="categorias-etiqueta">DESCUBRE TU ESTILO</span>
+        <h1>Explora nuestras categorías</h1>
+        <p>Encuentra las prendas ideales para expresar tu personalidad.</p>
+    </div>
+</section>
+
+<section class="seccion categorias-seccion">
+    <div class="contenedor">
+
+        <div class="categorias-intro">
+            <div>
+                <h2>Compra por categoría</h2>
+                <p>Todo lo que buscas, en un solo lugar.</p>
+            </div>
+            <span class="categorias-contador">
+                {{ categorias|length }} categorías
+            </span>
+        </div>
+
+        <div class="rejilla-categorias-grandes">
+
+            {% for c in categorias %}
+
+            <article class="categoria-grande">
+
+                <div class="categoria-foto
+                    {% if c.nombre == 'Playeras' %}foto-playeras
+                    {% elif c.nombre == 'Sudaderas' %}foto-sudaderas
+                    {% elif c.nombre == 'Pantalones' %}foto-pantalones
+                    {% elif c.nombre == 'Accesorios' %}foto-accesorios
+                    {% elif c.nombre == 'Blusas' %}foto-blusas
+                    {% elif c.nombre == 'Vestidos' %}foto-vestidos
+                    {% elif c.nombre == 'Faldas' %}foto-faldas
+                    {% elif c.nombre == 'Camisas' %}foto-camisas
+                    {% elif c.nombre == 'Chamarras' %}foto-chamarras
+                    {% endif %}">
+
+                    <span class="categoria-numero">
+                        {{ forloop.counter|stringformat:"02d" }}
+                    </span>
+
+                    <span class="categoria-icono">{{ c.icono }}</span>
+                </div>
+
+                <div class="tarjeta-cuerpo">
+
+                    <span class="categoria-subtitulo">STYLEGO COLLECTION</span>
+
+                    <h2>{{ c.nombre }}</h2>
+
+                    <p>{{ c.descripcion }}</p>
+
+                    <div class="categoria-pie">
+                        <span class="categoria-texto">
+                            {{ c.total }} productos
+                        </span>
+
+                        <a class="btn-categoria"
+                           href="{% url 'productos' %}?categoria={{ c.nombre|urlencode }}">
+                            Explorar categoría
+                            <span>→</span>
+                        </a>
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <p>No hay categorías disponibles por el momento.</p>
+
+            {% endfor %}
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

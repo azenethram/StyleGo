@@ -1,0 +1,38 @@
+{% extends "principal/base.html" %}
+
+{% block title %}StyleGo | Gestión de productos{% endblock %}
+
+{% block content %}
+<section class="seccion">
+    <div class="contenedor panel-rejilla">
+        {% include "principal/_sidebar_admin.html" %}
+
+        <div class="panel-contenido">
+            <div class="panel-titulo">
+                <div><h1>Gestión de productos</h1><p>Lista de ejemplo. Los botones aún no realizan cambios.</p></div>
+                <span class="btn btn-primario btn-chico">+ Nuevo producto</span>
+            </div>
+
+            <div class="tarjeta-plana">
+                <div class="tabla-scroll">
+                <table class="tabla">
+                    <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Existencias</th><th>Estado</th><th>Acciones</th></tr></thead>
+                    <tbody>
+                    {% for p in productos %}
+                        <tr>
+                            <td><div class="celda-producto"><div class="imagen imagen-mini tono-{{ p.tono }}"><span>{{ p.icono }}</span></div>{{ p.nombre }}</div></td>
+                            <td>{{ p.categoria }}</td>
+                            <td>${{ p.precio }}</td>
+                            <td>{{ p.id }}5</td>
+                            <td><span class="estado estado-entregado">Activo</span></td>
+                            <td><span class="accion">Editar</span> <span class="accion accion-peligro">Eliminar</span></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
